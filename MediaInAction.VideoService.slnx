@@ -1,0 +1,22 @@
+<Solution>
+    <Folder Name="/src/">
+        <Project Path="src/MediaInAction.VideoService.Domain/MediaInAction.VideoService.Domain.csproj" />
+        <Project Path="src/MediaInAction.VideoService.Application/MediaInAction.VideoService.Application.csproj" />
+        <Project Path="src/MediaInAction.VideoService.EntityFrameworkCore/MediaInAction.VideoService.EntityFrameworkCore.csproj" />
+        <Project Path="src/MediaInAction.VideoService.Lib/MediaInAction.VideoService.Lib.csproj" />
+        <Project Path="src/MediaInAction.VideoService.Web/MediaInAction.VideoService.Web.csproj" />
+        <Project Path="src/MediaInAction.VideoService.Domain.Shared/MediaInAction.VideoService.Domain.Shared.csproj" />
+        <Project Path="src/MediaInAction.VideoService.Application.Contracts/MediaInAction.VideoService.Application.Contracts.csproj" />
+        <Project Path="src/MediaInAction.VideoService.HttpApi/MediaInAction.VideoService.HttpApi.csproj" />
+        <Project Path="src/MediaInAction.VideoService.HttpApi.Client/MediaInAction.VideoService.HttpApi.Client.csproj" />
+        <Project Path="src/MediaInAction.VideoService.DbMigrator/MediaInAction.VideoService.DbMigrator.csproj" />
+    </Folder>
+    <Folder Name="/test/">
+        <Project Path="test/MediaInAction.VideoService.Application.Tests/MediaInAction.VideoService.Application.Tests.csproj" />
+        <Project Path="test/MediaInAction.VideoService.Web.Tests/MediaInAction.VideoService.Web.Tests.csproj" />
+        <Project Path="test/MediaInAction.VideoService.EntityFrameworkCore.Tests/MediaInAction.VideoService.EntityFrameworkCore.Tests.csproj" />
+        <Project Path="test/MediaInAction.VideoService.TestBase/MediaInAction.VideoService.TestBase.csproj" />
+        <Project Path="test/MediaInAction.VideoService.Domain.Tests/MediaInAction.VideoService.Domain.Tests.csproj" />
+        <Project Path="test/MediaInAction.VideoService.HttpApi.Client.ConsoleTestApp/MediaInAction.VideoService.HttpApi.Client.ConsoleTestApp.csproj" />
+    </Folder>
+</Solution>

@@ -1,84 +1,68 @@
-# MediaInAction
+# MediaInAction.VideoService
 
-This is a reference project for those who want to build microservice solutions with the ABP Framework.
+## About this solution
 
-## Issues
+This is a layered startup solution based on [Domain Driven Design (DDD)](https://abp.io/docs/latest/framework/architecture/domain-driven-design) practises. All the fundamental ABP modules are already installed. Check the [Application Startup Template](https://abp.io/docs/latest/solution-templates/layered-web-application) documentation for more info.
 
-Please open issues on the main GitHub repository: https://github.com/jpoconnell/MediaInAction/issues
+### Pre-requirements
+
+* [.NET10.0+ SDK](https://dotnet.microsoft.com/download/dotnet)
+* [Node v18 or 20](https://nodejs.org/en)
+
+### Configurations
+
+The solution comes with a default configuration that works out of the box. However, you may consider to change the following configuration before running your solution:
+
+* Check the `ConnectionStrings` in `appsettings.json` files under the `MediaInAction.VideoService.Web` and `MediaInAction.VideoService.DbMigrator` projects and change it if you need.
+
+### Before running the application
+
+* Run `abp install-libs` command on your solution folder to install client-side package dependencies. This step is automatically done when you create a new solution, if you didn't especially disabled it. However, you should run it yourself if you have first cloned this solution from your source control, or added a new client-side package dependency to your solution.
+* Run `MediaInAction.VideoService.DbMigrator` to create the initial database. This step is also automatically done when you create a new solution, if you didn't especially disabled it. This should be done in the first run. It is also needed if a new database migration is added to the solution later.
+
+#### Generating a Signing Certificate
+
+In the production environment, you need to use a production signing certificate. ABP Framework sets up signing and encryption certificates in your application and expects an `openiddict.pfx` file in your application.
+
+To generate a signing certificate, you can use the following command:
+
+```bash
+dotnet dev-certs https -v -ep openiddict.pfx -p cb5a09eb-885d-4887-bf8b-f0437bf4b53c
+```
+
+> `cb5a09eb-885d-4887-bf8b-f0437bf4b53c` is the password of the certificate, you can change it to any password you want.
+
+It is recommended to use **two** RSA certificates, distinct from the certificate(s) used for HTTPS: one for encryption, one for signing.
+
+For more information, please refer to: [OpenIddict Certificate Configuration](https://documentation.openiddict.com/configuration/encryption-and-signing-credentials.html#registering-a-certificate-recommended-for-production-ready-scenarios)
+
+> Also, see the [Configuring OpenIddict](https://abp.io/docs/latest/Deployment/Configuring-OpenIddict#production-environment) documentation for more information.
+
+### Solution structure
+
+This is a layered monolith application that consists of the following applications:
+
+* `MediaInAction.VideoService.DbMigrator`: A console application which applies the migrations and also seeds the initial data. It is useful on development as well as on production environment.
+* `MediaInAction.VideoService.Web`: ASP.NET Core MVC / Razor Pages application that is the essential web application of the solution.
+
+#### Test Projects
+
+The `test` folder contains the following test projects:
+
+* `MediaInAction.VideoService.Application.Tests`: Application layer tests.
+* `MediaInAction.VideoService.Domain.Tests`: Domain layer tests.
+* `MediaInAction.VideoService.EntityFrameworkCore.Tests`: Entity Framework Core integration tests.
 
 
-### Requirements
-
-- .NET 9.0 SDK
-- Docker
-- Yarn v1.20+(not v2) or npm v6+ (already installed with Node)
-
-### Instructions
-
-- Clone the repository ( [MediaInAction](https://github.com/jpoconnell/MediaInAction) )
-
-- Rename `.env.example` file to `.env` file and provide PayPal ClientID and Secret.
 
 
-- Wait until all applications are up!
+## Deploying the application
 
-	- You can check the running application from `tye` dashboard ([localhost:8000](http://127.0.0.1:8000/))
-	- **Note**: If you see all of your applications keep restarting on `tye` dashboard or `tye` console, you may be facing SSL certificate issues. To diagnose the problems better, check any application logs. If it is related to SSL, developer certificate creation may have failed because of Powershell issues regarding authorization. Check the PowerShell script running configuration and set the policy for your local machine as follows: 
-	```bash
-	Get-ExecutionPolicy -list
-	Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope LocalMachine
-	```
-	See [Microsoft Powershell documentation](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.security/get-executionpolicy?view=powershell-7.2) for more information.
+Deploying an ABP application follows the same process as deploying any .NET or ASP.NET Core application. However, there are important considerations to keep in mind. For detailed guidance, refer to ABP's [deployment documentation](https://abp.io/docs/latest/Deployment/Index).
 
-- After all your backend services are up, start the angular application:
+### Additional resources
 
-  ```bash
-  cd apps/angular
-  yarn start
-  ```
+You can see the following resources to learn more about your solution and the ABP Framework:
 
-### Certificate Expiration
-If the certificate is expired, you'll see the following error:
-
-<!-- Make it smaller with 320px height  -->
-<img src="docs/images/ssl-error.png" height="320"/>
-
-Generating a new certificate will fix that issue. To generate a new one,
-
-- Remove `etc/dev-cert/localhost.pfx`
-
-- Manually execute `create-certificate.ps1` **or** re-run solution with `run-tye.ps1`
-
-
-## Roadmap
-### Version 1.0
-
-- [x] New blank micro-service solution ✔️
-- [x] Creating Deployment Scenarios ✔️
-- [x] Creating empty business services ✔️
-- [x] Implementing	 business logic into services ✔️
-  - [x] Payment with PayPal ✔️
-  - [x] Basket, Catalog, Order Service ✔️
-- [x] Docker Image creation ✔️
-- [x] Helm deployment for local k8s cluster ✔️
-- [x] Switch Ocelot to <strike>Envoy</strike> YARP in Public Web gateway ✔️
-- [x] Use gRPC for catalog microservice ✔️
-- [x] Management Side of Services ✔️
-- [x] Administration application (to manage products and orders with a dashboard) ✔️
-- [x] Deployment to azure k8s ✔️ (https://eshoponabp.com)
-### Version 2.0
-- [x] Product-detail page on the shopping application (with CMS-kit integration for comments and rating components) ✔️
-- [x] Switch to Keycloak from IdentityServer in AuthServer
-- [ ] Re-design authorization/permission management
-- [ ] Integrate a new sample microservice written in GoLang (Or Python / Java)
-### Documentation
-
-- [ ] We will create an e-book to explain the solution
-
-## Current Architecture
-
-![eSopOnAbp Phase 1](/docs/roadmap/Phase_1.png)
-
-## ABP Community Talks
-
-We've organized a meetup related to this solution. You can watch it here: https://community.abp.io/events/microservice-development-iv7d46ov
+* [Web Application Development Tutorial](https://abp.io/docs/latest/tutorials/book-store/part-1)
+* [Application Startup Template](https://abp.io/docs/latest/startup-templates/application/index)
