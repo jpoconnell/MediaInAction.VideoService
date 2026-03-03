@@ -9,6 +9,7 @@
         <Project Path="src/MediaInAction.VideoService.Application.Contracts/MediaInAction.VideoService.Application.Contracts.csproj" />
         <Project Path="src/MediaInAction.VideoService.HttpApi/MediaInAction.VideoService.HttpApi.csproj" />
         <Project Path="src/MediaInAction.VideoService.HttpApi.Client/MediaInAction.VideoService.HttpApi.Client.csproj" />
+        <Project Path="src/MediaInAction.VideoService.Bg.Workers/MediaInAction.VideoService.Bg.Workers.csproj" />
         <Project Path="src/MediaInAction.VideoService.DbMigrator/MediaInAction.VideoService.DbMigrator.csproj" />
     </Folder>
     <Folder Name="/test/">

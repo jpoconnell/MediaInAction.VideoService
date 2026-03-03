@@ -1,11 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using MediaInAction.VideoService.SeriesAliasNs;
 using Volo.Abp.Application.Dtos;
 
-namespace MediaInAction.VideoService.SeriesNs;
+namespace MediaInAction.VideoService.SeriesNs.Dtos;
 
-public class SeriesDto : EntityDto<Guid>
+public class SeriesDto : EntityDto
 {
     public string Name { get; set; }
     public int FirstAiredYear { get; set; }

@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using MediaInAction.VideoService.SeriesAliasNs;
+using MediaInAction.VideoService.SeriesNs.Dtos;
 using Microsoft.Extensions.Logging;
 using Volo.Abp.Specifications;
 
@@ -38,7 +39,7 @@ public class SeriesService: ISeriesService
     {
         var seriesDto = new SeriesDto
         {
-            Id = series.Id,
+          //  Id = series.Id,
             Name = series.Name,
             FirstAiredYear = series.FirstAiredYear,
             IsActive = series.IsActive
@@ -71,7 +72,7 @@ public class SeriesService: ISeriesService
         {
             var seriesDto = new SeriesDto
             {
-                Id = series.Id,
+                //Id = series.Id,
                 Name = series.Name,
                 FirstAiredYear = series.FirstAiredYear,
                 IsActive = series.IsActive

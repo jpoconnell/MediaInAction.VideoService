@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
-using MediaInAction.Shared.Domain.Enums;
+using MediaInAction.VideoService.Enums;
 using MediaInAction.VideoService.EpisodeAliasNs;
 using Volo.Abp.Domain.Entities.Auditing;
 

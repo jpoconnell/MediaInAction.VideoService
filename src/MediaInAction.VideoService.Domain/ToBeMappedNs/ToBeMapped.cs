@@ -1,5 +1,5 @@
 ﻿using System;
-using MediaInAction.Shared.Domain.Enums;
+using MediaInAction.VideoService.Enums;
 using Volo.Abp.Domain.Entities.Auditing;
 
 namespace MediaInAction.VideoService.ToBeMappedNs

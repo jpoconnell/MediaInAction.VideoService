@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using MediaInAction.Shared.Domain.Enums;
+using MediaInAction.VideoService.Enums;
 using MediaInAction.VideoService.EpisodeAliasNs;
 using MediaInAction.VideoService.EpisodesAliasNs;
 using MediaInAction.VideoService.SeriesNs;

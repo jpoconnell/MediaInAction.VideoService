@@ -1,8 +1,6 @@
-using System;
 using System.Threading.Tasks;
-using MediaInAction.Shared.Domain.Enums;
+using MediaInAction.VideoService.Enums;
 using MediaInAction.VideoService.ToBeMappedNs;
-using MediaInAction.VideoService.ToBeMappedNs.Dtos;
 
 namespace MediaInAction.VideoService.ParserNs;
 

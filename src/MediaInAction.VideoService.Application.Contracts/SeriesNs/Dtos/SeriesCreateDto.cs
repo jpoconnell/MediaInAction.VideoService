@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using MediaInAction.VideoService.SeriesAliasNs;
 
-namespace MediaInAction.VideoService.SeriesNs;
+namespace MediaInAction.VideoService.SeriesNs.Dtos;
 
 public class SeriesCreateDto 
 {

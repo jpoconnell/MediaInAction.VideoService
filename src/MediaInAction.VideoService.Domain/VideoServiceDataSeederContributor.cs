@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Threading.Tasks;
-using MediaInAction.VideoService.Books;
+using MediaInAction.VideoService.Enums;
+using MediaInAction.VideoService.SeriesNs;
 using Volo.Abp.Data;
 using Volo.Abp.DependencyInjection;
 using Volo.Abp.Domain.Repositories;
@@ -10,35 +11,32 @@ namespace MediaInAction.VideoService;
 public class VideoServiceDataSeederContributor
     : IDataSeedContributor, ITransientDependency
 {
-    private readonly IRepository<Book, Guid> _bookRepository;
+    private readonly IRepository<Series, Guid> _seriesRepository;
 
-    public VideoServiceDataSeederContributor(IRepository<Book, Guid> bookRepository)
+    public VideoServiceDataSeederContributor(IRepository<Series, Guid> seriesRepository)
     {
-        _bookRepository = bookRepository;
+        _seriesRepository = seriesRepository;
     }
 
     public async Task SeedAsync(DataSeedContext context)
     {
-        if (await _bookRepository.GetCountAsync() <= 0)
+        if (await _seriesRepository.GetCountAsync() <= 0)
         {
-            await _bookRepository.InsertAsync(
-                new Book
+            await _seriesRepository.InsertAsync(
+                new Series
                 {
                     Name = "1984",
-                    Type = BookType.Dystopia,
-                    PublishDate = new DateTime(1949, 6, 8),
-                    Price = 19.84f
+                    FirstAiredYear = 1984,
+                    MediaStatus = MediaStatus.New,
                 },
                 autoSave: true
             );
 
-            await _bookRepository.InsertAsync(
-                new Book
+            await _seriesRepository.InsertAsync(
+                new Series
                 {
                     Name = "The Hitchhiker's Guide to the Galaxy",
-                    Type = BookType.ScienceFiction,
-                    PublishDate = new DateTime(1995, 9, 27),
-                    Price = 42.0f
+                    MediaStatus = MediaStatus.New,
                 },
                 autoSave: true
             );

@@ -1,21 +1,22 @@
 using Riok.Mapperly.Abstractions;
 using Volo.Abp.Mapperly;
-using MediaInAction.VideoService.Books;
+using MediaInAction.VideoService.SeriesNs;
+using MediaInAction.VideoService.SeriesNs.Dtos;
 
 namespace MediaInAction.VideoService;
 
 [Mapper(RequiredMappingStrategy = RequiredMappingStrategy.Target)]
-public partial class VideoServiceBookToBookDtoMapper : MapperBase<Book, BookDto>
+public partial class VideoServiceBookToBookDtoMapper : MapperBase<Series, SeriesDto>
 {
-    public override partial BookDto Map(Book source);
+    public override partial SeriesDto Map(Series source);
 
-    public override partial void Map(Book source, BookDto destination);
+    public override partial void Map(Series source, SeriesDto destination);
 }
 
 [Mapper(RequiredMappingStrategy = RequiredMappingStrategy.Target)]
-public partial class VideoServiceCreateUpdateBookDtoToBookMapper : MapperBase<CreateUpdateBookDto, Book>
+public partial class VideoServiceCreateUpdateBookDtoToBookMapper : MapperBase<CreateUpdateSeriesDto, Series>
 {
-    public override partial Book Map(CreateUpdateBookDto source);
+    public override partial Series Map(CreateUpdateSeriesDto source);
 
-    public override partial void Map(CreateUpdateBookDto source, Book destination);
+    public override partial void Map(CreateUpdateSeriesDto source, Series destination);
 }

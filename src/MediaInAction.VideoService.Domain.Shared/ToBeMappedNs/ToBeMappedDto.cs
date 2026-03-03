@@ -1,9 +1,9 @@
-using MediaInAction.Shared.Domain.Enums;
-using Volo.Abp.Application.Dtos;
+using MediaInAction.VideoService.Enums;
+
 
 namespace MediaInAction.VideoService.ToBeMappedNs;
 
-public class ToBeMappedDto : EntityDto
+public class ToBeMappedDto
 {
     public string Alias { get; set; }
     public bool Processed { get; set; }

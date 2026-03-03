@@ -5,7 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
-using MediaInAction.Shared.Domain.Enums;
+using MediaInAction.VideoService.Enums;
 using MediaInAction.VideoService.EpisodeNs;
 using MediaInAction.VideoService.EpisodeNs.Dtos;
 using MediaInAction.VideoService.MovieAliasNs;
